@@ -189,9 +189,9 @@ const matchesData = [
 
         competition: "COMPETICIÓN",
 
-        date: "13/09/2026",
-        time: "18:30",
-        venue: "RAMIRO ALMENDROS",
+        date: "05/12/2026",
+        time: "16:30",
+        venue: "LAS DELICIAS - MORA",
 
         homeTeam: "SPORTING CABANILLAS",
         awayTeam: "PRÓXIMO RIVAL",
