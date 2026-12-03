@@ -30,8 +30,8 @@ const siteConfig = {
 
     contact: {
         address: "Calle Valdemoma, 6D, 19171 Cabanillas del Campo, Guadalajara",
-        email: "spcabanillasfc@gmail.com",
-        phone: "633 623 990"
+        email: "spcabanillasfc@gmail.com"//,
+        //phone: "633 623 990"
     }
 };
 
