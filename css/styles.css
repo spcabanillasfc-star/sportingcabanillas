@@ -2541,6 +2541,10 @@ strong {
     padding-inline: var(--space-3);
 }
 
+.sponsor-carousel__item.is-clone {
+    display: none;
+}
+
 .sponsor-carousel__item img {
     width: auto;
     max-width: 130px;
@@ -2837,13 +2841,14 @@ strong {
 @media (max-width: 700px) {
 
     .sponsor-carousel__item {
-        flex-basis: 50%;
+        flex-basis: 33.3333%;
         height: 46px;
+        padding-inline: var(--space-2);
     }
 
     .sponsor-carousel__item img {
-        max-width: 105px;
-        height: 32px;
+        max-width: 90px;
+        height: 30px;
     }
 
     .sponsors-page-sections {
@@ -2878,6 +2883,36 @@ strong {
 
     .sponsor-options {
         grid-template-columns: 1fr;
+    }
+}
+
+
+/*
+ * Tira de patrocinadores que gira (solo móvil).
+ * Solo se activa si el JS ha añadido las copias (.is-clone) y el
+ * usuario no ha pedido reducir animaciones. Si no, se ven los
+ * logos fijos del bloque anterior.
+ */
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+
+    .sponsors-carousel__track:has(.is-clone) {
+        width: max-content;
+        animation: sponsors-scroll 16s linear infinite;
+    }
+
+    .sponsors-carousel__track:has(.is-clone) .sponsor-carousel__item {
+        flex: 0 0 auto;
+        width: 140px;
+    }
+
+    .sponsors-carousel__track:has(.is-clone) .sponsor-carousel__item.is-clone {
+        display: flex;
+    }
+}
+
+@keyframes sponsors-scroll {
+    to {
+        transform: translateX(-50%);
     }
 }
 
