@@ -488,6 +488,22 @@ function createFeaturedSponsors(
     });
 
 
+    /* Copia de los logos para que la tira gire sin cortes en móvil.
+       Las copias se ocultan por CSS salvo en esa tira. */
+    sponsors.forEach((sponsor) => {
+        const clone =
+            createSponsorCarouselItem(
+                sponsor
+            );
+
+        clone.classList.add("is-clone");
+        clone.setAttribute("aria-hidden", "true");
+        clone.tabIndex = -1;
+
+        track.appendChild(clone);
+    });
+
+
     viewport.appendChild(track);
     container.appendChild(viewport);
 }
