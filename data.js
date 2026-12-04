@@ -180,6 +180,15 @@ const teamsData = [
    MATCHES
    ========================================================= */
 
+/*
+ * Cómo rellenar un partido:
+ *
+ *   rival       Nombre del rival (en mayúsculas).
+ *   rivalCrest  Escudo del rival (ruta de la imagen).
+ *   isHome      true si el Sporting juega en casa, false si juega fuera.
+ *               La tarjeta de la Home pone siempre al equipo local a la
+ *               izquierda y al visitante a la derecha.
+ */
 const matchesData = [
 
     {
@@ -193,11 +202,12 @@ const matchesData = [
         time: "16:30",
         venue: "LAS DELICIAS - MORA",
 
-        homeTeam: "MORA CF",
-        awayTeam: "SPORTING CABANILLAS",
-
-        homeCrest: "assets/images/club/rival-placeholder.png",
-        awayCrest: "assets/images/club/escudo.png",
+        // Rival y condición del Sporting en este partido.
+        // isHome: true  -> juega en casa  (Sporting a la izquierda)
+        // isHome: false -> juega fuera    (el rival a la izquierda)
+        rival: "MORA CF",
+        rivalCrest: "assets/images/club/rival-placeholder.png",
+        isHome: false,
 
         status: "PRÓXIMO PARTIDO",
 

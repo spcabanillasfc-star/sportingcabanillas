@@ -1044,6 +1044,10 @@ function renderFeaturedMatch() {
     }
 
 
+    const sides =
+        getMatchSides(match);
+
+
     const homeTeamElement =
         matchContainer.querySelector(
             ".match-team--home .match-team__name"
@@ -1052,7 +1056,7 @@ function renderFeaturedMatch() {
 
     if (homeTeamElement) {
         homeTeamElement.textContent =
-            match.homeTeam ||
+            sides.homeTeam ||
             "SPORTING CABANILLAS";
     }
 
@@ -1065,73 +1069,27 @@ function renderFeaturedMatch() {
 
     if (awayTeamElement) {
         awayTeamElement.textContent =
-            match.awayTeam ||
+            sides.awayTeam ||
             "PRÓXIMO RIVAL";
     }
 
 
-    const homeCrest =
+    setMatchCrest(
         matchContainer.querySelector(
-            ".match-team--home .match-team__crest"
-        );
+            ".match-team--home"
+        ),
+        sides.homeCrest,
+        sides.homeTeam
+    );
 
 
-    if (
-        homeCrest &&
-        match.homeCrest
-    ) {
-        homeCrest.src =
-            match.homeCrest;
-
-        homeCrest.alt =
-            `Escudo del ${match.homeTeam}`;
-    }
-
-
-    const awayTeam =
+    setMatchCrest(
         matchContainer.querySelector(
             ".match-team--away"
-        );
-
-
-    if (awayTeam) {
-        const existingCrest =
-            awayTeam.querySelector(
-                ".match-team__crest"
-            );
-
-
-        if (
-            match.awayCrest &&
-            match.awayCrest !== "#"
-        ) {
-            const image =
-                document.createElement("img");
-
-
-            image.className =
-                "match-team__crest";
-
-
-            image.src =
-                match.awayCrest;
-
-
-            image.alt =
-                `Escudo del ${match.awayTeam}`;
-
-
-            image.width = 82;
-            image.height = 82;
-
-
-            if (existingCrest) {
-                existingCrest.replaceWith(
-                    image
-                );
-            }
-        }
-    }
+        ),
+        sides.awayCrest,
+        sides.awayTeam
+    );
 
 
     const metaItems =
@@ -1159,6 +1117,145 @@ function renderFeaturedMatch() {
             metaItems[2],
             "Campo:",
             match.venue || "CAMPO"
+        );
+    }
+}
+
+
+/**
+ * Works out who goes on the left (home) and on the right (away).
+ *
+ * Recommended format:
+ *   rival, rivalCrest and isHome
+ *   (true = Sporting plays at home, false = Sporting plays away,
+ *   so the rival goes on the left).
+ *
+ * The old format (homeTeam, awayTeam, homeCrest, awayCrest)
+ * is still supported.
+ *
+ * @param {Object} match
+ * @returns {Object}
+ */
+function getMatchSides(match) {
+    if (!match.rival) {
+        return {
+            homeTeam: match.homeTeam,
+            awayTeam: match.awayTeam,
+            homeCrest: match.homeCrest,
+            awayCrest: match.awayCrest
+        };
+    }
+
+
+    const club = {
+        name: "SPORTING CABANILLAS",
+        crest:
+            (
+                typeof siteConfig !== "undefined" &&
+                siteConfig.crest
+            ) ||
+            "assets/images/club/escudo.png"
+    };
+
+
+    const rival = {
+        name: match.rival,
+        crest: match.rivalCrest
+    };
+
+
+    const [home, away] =
+        match.isHome === false
+            ? [rival, club]
+            : [club, rival];
+
+
+    return {
+        homeTeam: home.name,
+        awayTeam: away.name,
+        homeCrest: home.crest,
+        awayCrest: away.crest
+    };
+}
+
+
+/**
+ * Shows a team crest inside a match team block.
+ * Without a crest, a placeholder is shown instead.
+ *
+ * @param {HTMLElement|null} teamElement
+ * @param {string} crestUrl
+ * @param {string} teamName
+ */
+function setMatchCrest(
+    teamElement,
+    crestUrl,
+    teamName
+) {
+    if (!teamElement) {
+        return;
+    }
+
+
+    const existingCrest =
+        teamElement.querySelector(
+            ".match-team__crest"
+        );
+
+
+    let crest;
+
+
+    if (
+        crestUrl &&
+        crestUrl !== "#"
+    ) {
+        crest =
+            document.createElement("img");
+
+        crest.className =
+            "match-team__crest";
+
+        crest.src =
+            crestUrl;
+
+        crest.alt =
+            `Escudo del ${teamName}`;
+
+        crest.width = 82;
+        crest.height = 82;
+
+    } else {
+        crest =
+            document.createElement("div");
+
+        crest.className =
+            "image-placeholder match-team__crest";
+
+        crest.setAttribute(
+            "aria-label",
+            `Escudo del ${teamName}`
+        );
+
+        const label =
+            document.createElement("span");
+
+        label.textContent =
+            "Escudo";
+
+        crest.appendChild(
+            label
+        );
+    }
+
+
+    if (existingCrest) {
+        existingCrest.replaceWith(
+            crest
+        );
+    } else {
+        teamElement.prepend(
+            crest
         );
     }
 }
